@@ -100,20 +100,26 @@ The test suite (`pytest`) checks:
   [`validation/fomcon`](validation/fomcon/README.md).
 - Compiled C output against Python for all integral/derivative options.
 
-## Roadmap
-
-- [x] Cross-validation against FOMCON (MATLAB) on reference problems
-- [ ] Refined Oustaloup and discrete-time approximations (Tustin/Al-Alaoui CFE)
-- [ ] Fractional-order transfer functions (FOTF) with time and frequency responses
-- [ ] FOPID tuning (frequency-domain specifications, multi-objective with pymoo)
-- [ ] Identification of fractional-order models from data
-- [ ] Documentation site and JOSS submission
-
 ## Citing
 
 If you use `pyfopid` in research, please cite it using the metadata in
 [`CITATION.cff`](CITATION.cff). A DOI will be issued through Zenodo with the
 first release.
+
+## Contributing
+
+Bug reports, questions and pull requests are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the development set-up and the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Acknowledgements
+
+pyfopid is developed at the University Institute of Intelligent Systems and
+Numerical Applications in Engineering (SIANI), University of Las Palmas de
+Gran Canaria. The author thanks Carlos Sánchez Morales and Federico León Zerpa
+(Department of Process Engineering) and Alejandro Ramos Martín (SIANI) for
+their supervision and for their review of the experimental work in which the
+library was used.
 
 ## License
 
