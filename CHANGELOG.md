@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-04)
 
 - Grünwald-Letnikov weights, derivatives and integrals with short-memory option.
 - Caputo derivative for arbitrary positive order with initial conditions.
