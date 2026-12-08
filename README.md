@@ -2,13 +2,15 @@
 
 **Fractional-order modelling and control in Python.**
 
+Created and maintained by **Miguel F. Ferrer Pareja** ([ORCID](https://orcid.org/0009-0000-7518-3583)), PhD candidate in the Doctoral Programme in Telecommunication Technologies and Computational Engineering, University Institute of Intelligent Systems and Numerical Applications in Engineering (SIANI), University of Las Palmas de Gran Canaria.
+
 `pyfopid` provides tested, documented building blocks for fractional-order
 control: Grünwald-Letnikov operators, Oustaloup rational approximations,
 and a discrete-time FOPID (PI^λD^μ) controller that interoperates with
 [python-control](https://python-control.readthedocs.io) and exports to C for
 embedded targets (Arduino, ESP32, STM32).
 
-> Status: alpha (0.1.0.dev0). API may change before 1.0.
+> Status: alpha (0.1.0). API may change before 1.0.
 
 ## Installation
 
@@ -114,9 +116,7 @@ Bug reports, questions and pull requests are welcome. See
 
 ## Acknowledgements
 
-pyfopid is developed at the University Institute of Intelligent Systems and
-Numerical Applications in Engineering (SIANI), University of Las Palmas de
-Gran Canaria. The author thanks Carlos Sánchez Morales and Federico León Zerpa
+The author thanks Carlos Sánchez Morales and Federico León Zerpa
 (Department of Process Engineering) and Alejandro Ramos Martín (SIANI) for
 their supervision and for their review of the experimental work in which the
 library was used.
