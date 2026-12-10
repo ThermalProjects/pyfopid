@@ -287,6 +287,16 @@ class FOPID:
             c = c + d
         return c
 
+    def to_fotf(self):
+        """Ideal continuous controller ``Kp + Ki s^-lam + Kd s^mu`` as an FOTF.
+
+        The derivative filter, saturation and memory truncation are not
+        represented.
+        """
+        from .fotf import fopid_fotf
+
+        return fopid_fotf(self.kp, self.ki, self.kd, self.lam, self.mu)
+
     # ------------------------------------------------------------- C export
     def to_c_header(self, name: str = "fopid", precision: int = 9) -> str:
         """Generate a self-contained C99 header implementing this controller.

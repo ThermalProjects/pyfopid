@@ -46,16 +46,25 @@ u = c.step(error=0.3, measurement=24.7)
 open("fopid.h", "w").write(c.to_c_header("fopid"))
 ```
 
-See [`examples/closed_loop.py`](examples/closed_loop.py) for a full
-closed-loop simulation.
+```python
+# Fractional-order plant in closed loop with an FOPID
+s = pf.FOTF.s()
+G = 1 / (0.8 * s**2.2 + 0.5 * s**0.9 + 1)
+T = (pf.fopid_fotf(kp=0.5, ki=0.3, kd=0.8, lam=0.9, mu=0.5) * G).feedback()
+T.is_stable()                     # Matignon's theorem -> True
+y = T.step(np.arange(0, 80, 0.01))
+```
 
-## Features (v0.1)
+See [`examples/`](examples) for full closed-loop simulations.
+
+## Features
 
 | Module | Contents |
 |---|---|
 | `operators` | `gl_weights`, `gl_derivative` (with short-memory principle), `fractional_integral`, `caputo_derivative` |
 | `approx` | `oustaloup` (any real order; integer part realised exactly), `ZPK`, `freqresp_zpk` |
 | `controller` | `FOPID`: accumulated (default) or direct GL fractional integral, derivative on error or measurement, first-order derivative filter, conditional-integration anti-windup and integral clamp, bumpless `reset()`, `.tf()` (Oustaloup-based continuous model), `.to_c_header()` (C99, same options) |
+| `fotf` | `FOTF` fractional-order transfer functions: exact frequency response and Bode data, GL time responses (`lsim`, `step`, `impulse`), series/parallel/feedback algebra, Matignon stability test for commensurate orders, Oustaloup approximation to `control.TransferFunction`; `fopid_fotf` |
 
 ### Design notes
 
@@ -101,6 +110,10 @@ The test suite (`pytest`) checks:
   FOMCON `lsim` (relative difference 7.5e-12). See
   [`validation/fomcon`](validation/fomcon/README.md).
 - Compiled C output against Python for all integral/derivative options.
+- FOTF step responses against the Mittag-Leffler closed form
+  `1 − E_α(−t^α)` and first-order convergence; exact equivalence between the
+  FOTF simulation of the ideal controller and the discrete FOPID; Matignon
+  stability verdicts confirmed by simulation (growing oscillation).
 
 ## Citing
 
